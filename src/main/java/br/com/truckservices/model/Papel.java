@@ -1,12 +1,9 @@
 package br.com.truckservices.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import br.com.truckservices.model.enums.NomePapel;
+import jakarta.persistence.*;
 
+/** Perfil de um usuário. Os três registros já são criados pelo script do banco. */
 @Entity
 @Table(name = "papel", schema = "public")
 public class Papel {
@@ -15,25 +12,30 @@ public class Papel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Short id;
 
-    @Column(nullable = false, unique = true, length = 30)
-    private String nome;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "nome", nullable = false, unique = true, length = 30)
+    private NomePapel nome;
 
-    public Papel() {
+    protected Papel() {
     }
 
-    public Papel(String nome) {
+    public Papel(NomePapel nome) {
         this.nome = nome;
     }
 
-    public Short getId() {
-        return id;
+    public Short getId() { return id; }
+    public NomePapel getNome() { return nome; }
+
+    @Override
+    public boolean equals(Object outro) {
+        if (this == outro) {
+            return true;
+        }
+        return outro instanceof Papel papel && nome == papel.getNome();
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
+    @Override
+    public int hashCode() {
+        return nome == null ? 0 : nome.hashCode();
     }
 }
