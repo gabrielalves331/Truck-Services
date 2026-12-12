@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,6 +14,13 @@ import org.springframework.data.repository.query.Param;
 public interface VeiculoRepository extends JpaRepository<Veiculo, Long> {
 
     boolean existsByPlaca(String placa);
+
+    /** Usado na edição: a placa pode repetir apenas o próprio veículo. */
+    boolean existsByPlacaAndIdNot(String placa, Long id);
+
+    /** Carrega os veículos de uma busca já com o proprietário, em uma só consulta. */
+    @EntityGraph(attributePaths = "proprietario")
+    List<Veiculo> findByIdIn(Collection<Long> ids);
 
     List<Veiculo> findByProprietarioIdOrderByCriadoEmDesc(Long proprietarioId);
 

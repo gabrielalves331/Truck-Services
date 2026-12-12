@@ -44,7 +44,16 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/auth/cadastro", "/api/auth/login").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()
                         .requestMatchers("/api/usuarios/me/motorista").hasRole("MOTORISTA")
-                        .anyRequest().authenticated())
+                        // veículos: só motoristas cadastram e alteram; consultar é para qualquer login
+                        .requestMatchers(HttpMethod.POST, "/api/veiculos").hasRole("MOTORISTA")
+                        .requestMatchers(HttpMethod.GET, "/api/veiculos/meus").hasRole("MOTORISTA")
+                        .requestMatchers(HttpMethod.PUT, "/api/veiculos/*").hasRole("MOTORISTA")
+                        .requestMatchers(HttpMethod.PATCH, "/api/veiculos/*/ativo").hasRole("MOTORISTA")
+                        .requestMatchers(HttpMethod.POST, "/api/veiculos/*/fotos").hasRole("MOTORISTA")
+                        .requestMatchers(HttpMethod.DELETE, "/api/veiculos/*/fotos/*").hasRole("MOTORISTA")
+                        // a API exige login; páginas, CSS, JS e imagens do frontend são públicos
+                        .requestMatchers("/api/**").authenticated()
+                        .anyRequest().permitAll())
                 .oauth2ResourceServer(oauth -> oauth
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(conversorDePapeis())))
                 .build();

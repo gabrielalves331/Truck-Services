@@ -23,6 +23,8 @@ Premissa de usabilidade: se meu pai consegue usar, todo mundo consegue.
 - Hibernate
 - Spring Security
 - JWT
+- Swagger (springdoc)
+- Frontend em HTML, CSS e JavaScript, servido pelo próprio Spring Boot (src/main/resources/static)
 
 IDE: Eclipse.
 
@@ -38,6 +40,8 @@ Banco de dados: truck_services.
 - Não expor senhas, tokens ou credenciais.
 - Preservar implementações que já funcionam.
 - Respeitar os tipos e relacionamentos existentes no banco.
+- Toda a API fica em /api/**. Páginas, CSS, JS e imagens do frontend são públicos; os dados privados ficam atrás da API.
+- Sem JSP e sem segundo servidor para o frontend.
 
 ## 4. ARQUITETURA
 
@@ -51,6 +55,7 @@ Organização por camadas:
 - config: configurações.
 - security: autenticação e autorização.
 - exception: tratamento de erros.
+- static (src/main/resources/static): telas em HTML, CSS e JavaScript.
 
 ## 5. ORDEM DE DESENVOLVIMENTO
 
@@ -108,19 +113,23 @@ Ao finalizar cada etapa, atualizar este manual ou o documento de acompanhamento 
 
 ## 9. ESTADO ATUAL DO PROJETO
 
-Data de referência: 09/12/2026.
+Data de referência: 11/12/2026.
 
-Backend em estágio inicial.
+Concluído e validado:
+- Etapa 1: models e repositories.
+- Módulo 1: cadastro, login com JWT e perfil (14 testes, BUILD SUCCESS).
 
-Já existem:
-- Entidade Papel.
-- PapelRepository.
-- TesteController.
-- TruckServicesApplication.
-- Configurações do Spring Boot.
-- Conexão com PostgreSQL.
+Entregue, aguardando validação:
+- Módulo 2, Parte A: veículos, fotos, busca por proximidade e acesso público ao frontend estático.
 
-Existe um diagnóstico técnico produzido em 09/12/2026, que deverá ser consultado antes de novas implementações.
+Próximo:
+- Módulo 2, Parte B: solicitações de transporte e controle de status.
+
+Arquivos de apoio:
+- STATUS.md: acompanhamento detalhado de cada etapa.
+- docs/API.md: contrato da API para quem desenvolve as telas.
+
+Decisões: o frontend fica em src/main/resources/static e é servido pelo Spring Boot. Iniciar e concluir um serviço cabe ao motorista; cancelar cabe aos dois participantes.
 
 ## 10. INSTRUÇÃO PRINCIPAL
 

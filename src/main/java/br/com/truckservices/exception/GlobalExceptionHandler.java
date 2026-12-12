@@ -2,6 +2,7 @@ package br.com.truckservices.exception;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /** Respostas de erro padronizadas (ProblemDetail), sem detalhes internos. */
@@ -41,6 +43,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         }
         ProblemDetail corpo = ProblemDetail.forStatusAndDetail(status, "Confira os campos informados.");
         corpo.setProperty("erros", campos);
+        return handleExceptionInternal(erro, corpo, headers, status, request);
+    }
+
+    /** Ex.: tipo=FOGUETE na busca, ou um ID que não é número. */
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException erro,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        String parametro = erro instanceof MethodArgumentTypeMismatchException tipo
+                ? tipo.getName() : erro.getPropertyName();
+        ProblemDetail corpo = ProblemDetail.forStatusAndDetail(status,
+                "Valor inválido para o parâmetro '" + parametro + "'.");
         return handleExceptionInternal(erro, corpo, headers, status, request);
     }
 
