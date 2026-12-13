@@ -52,6 +52,25 @@ abstract class ApiTestBase {
                 """.formatted(cpf, email, SENHA, disponivel, latitude, longitude), email);
     }
 
+    /** Cadastra alguém que é demandante e motorista ao mesmo tempo. */
+    protected String cadastrarMotoristaEDemandante(String cpf, String email, double latitude,
+            double longitude) throws Exception {
+        return cadastrarEEntrar("""
+                {"nome": "Pessoa com dois papeis", "cpf": "%s", "email": "%s", "telefone": "71 90000-0000",
+                 "senha": "%s", "papeis": ["DEMANDANTE", "MOTORISTA"],
+                 "motorista": {"cnhNumero": "12345678901", "cnhCategoria": "C",
+                               "cnhValidade": "2030-01-31", "cidade": "Salvador", "estado": "BA",
+                               "latitude": %s, "longitude": %s}}
+                """.formatted(cpf, email, SENHA, latitude, longitude), email);
+    }
+
+    /** ID do usuário dono do token. */
+    protected long idDe(String token) throws Exception {
+        String resposta = chamar(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                .get("/api/usuarios/me"), token).andReturn().getResponse().getContentAsString();
+        return ((Number) JsonPath.read(resposta, "$.id")).longValue();
+    }
+
     protected static String veiculoJson(String placa, String tipo, String capacidadeKg) {
         return """
                 {"placa": "%s", "tipo": "%s", "marca": "Marca de Teste", "modelo": "Modelo de Teste",

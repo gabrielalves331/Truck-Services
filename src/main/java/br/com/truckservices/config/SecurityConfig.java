@@ -51,6 +51,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/veiculos/*/ativo").hasRole("MOTORISTA")
                         .requestMatchers(HttpMethod.POST, "/api/veiculos/*/fotos").hasRole("MOTORISTA")
                         .requestMatchers(HttpMethod.DELETE, "/api/veiculos/*/fotos/*").hasRole("MOTORISTA")
+                        // serviços: só demandantes solicitam; só motoristas veem as recebidas
+                        .requestMatchers(HttpMethod.POST, "/api/servicos").hasRole("DEMANDANTE")
+                        .requestMatchers(HttpMethod.GET, "/api/servicos/recebidas").hasRole("MOTORISTA")
                         // a API exige login; páginas, CSS, JS e imagens do frontend são públicos
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())

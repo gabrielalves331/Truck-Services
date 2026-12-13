@@ -1,6 +1,6 @@
 # Truck Services — API REST para as telas
 
-Atualizado em 11/12/2026 (Módulo 2, Parte A). As rotas de serviços (solicitações de transporte) entram na Parte B.
+Atualizado em 12/12/2026 (Módulo 2, Parte B). Veículos, busca e solicitações de transporte estão disponíveis.
 
 ## 1. Como as telas falam com a API
 
@@ -368,7 +368,137 @@ Resposta 200:
 
 ## 6. Solicitações de transporte
 
-Entram na Parte B: solicitar, listar, consultar e mudar o status de um serviço. Este guia será atualizado.
+O fluxo da demonstração: o demandante solicita, o motorista recebe, aceita, inicia e conclui.
+
+### O que a resposta de um serviço traz
+
+Todas as rotas de serviço devolvem este formato (as listas devolvem um array dele). Ninguém recebe CPF, e-mail nem telefone da outra parte.
+
+```json
+{
+  "id": 21,
+  "status": "SOLICITADO",
+  "tipoCarga": "Mudança residencial",
+  "descricaoCarga": "Apartamento de 2 quartos",
+  "pesoKg": 1800.00,
+  "volumeM3": 9.00,
+  "origem": { "endereco": "Rua A, 10, Salvador", "latitude": -12.9714, "longitude": -38.5014 },
+  "destino": { "endereco": "Rua B, 20, Camaçari", "latitude": -12.6975, "longitude": -38.3247 },
+  "dataAgendada": "2026-12-20T09:00:00-03:00",
+  "precisaAjudante": true,
+  "valorAcordado": 650.00,
+  "criadoEm": "2026-12-12T10:15:30.123456-03:00",
+  "atualizadoEm": "2026-12-12T10:15:30.123456-03:00",
+  "demandante": { "id": 5, "nome": "Ana Souza", "fotoUrl": null },
+  "motorista": { "id": 7, "nome": "Carlos Mendes", "fotoUrl": null },
+  "veiculo": { "id": 12, "placa": "ABC1D23", "tipo": "BAU", "marca": "Mercedes-Benz", "modelo": "Accelo 1016" },
+  "meuPapel": "DEMANDANTE",
+  "acoesPermitidas": ["CANCELADO"]
+}
+```
+
+- `meuPapel`: `DEMANDANTE` ou `MOTORISTA`, conforme quem está consultando.
+- `acoesPermitidas`: os status que **quem está logado** pode escolher agora. Use esta lista para mostrar os botões, sem repetir as regras na tela. Uma lista vazia significa que o usuário não tem nada a fazer.
+- `valorAcordado` é o valor proposto pelo demandante.
+
+### Status e quem muda cada um
+
+| De | Para | Quem pode |
+| --- | --- | --- |
+| `SOLICITADO` | `ACEITO` ou `RECUSADO` | Motorista do serviço |
+| `SOLICITADO` | `CANCELADO` | Demandante (o motorista deve recusar) |
+| `ACEITO` | `EM_ANDAMENTO` | Motorista |
+| `ACEITO` | `CANCELADO` | Demandante ou motorista |
+| `EM_ANDAMENTO` | `CONCLUIDO` | Motorista |
+
+`RECUSADO`, `CANCELADO` e `CONCLUIDO` são finais. Em andamento, ninguém cancela. Sugestão de rótulos: `ACEITO` = Aceitar, `RECUSADO` = Recusar, `EM_ANDAMENTO` = Iniciar, `CONCLUIDO` = Concluir, `CANCELADO` = Cancelar.
+
+### POST /api/servicos
+
+Acesso: papel `DEMANDANTE`. O demandante é o usuário do token, e o motorista é sempre o dono do veículo escolhido.
+
+```json
+{
+  "veiculoId": 12,
+  "tipoCarga": "Mudança residencial",
+  "descricaoCarga": "Apartamento de 2 quartos",
+  "pesoKg": 1800,
+  "volumeM3": 9,
+  "origemEndereco": "Rua A, 10, Salvador",
+  "origemLatitude": -12.9714,
+  "origemLongitude": -38.5014,
+  "destinoEndereco": "Rua B, 20, Camaçari",
+  "destinoLatitude": -12.6975,
+  "destinoLongitude": -38.3247,
+  "dataAgendada": "2026-12-20T09:00:00-03:00",
+  "precisaAjudante": true,
+  "valorAcordado": 650.00
+}
+```
+
+- Obrigatórios: `veiculoId`, `tipoCarga` (até 60 caracteres), `origemEndereco`, `destinoEndereco` (até 255) e `dataAgendada`, que deve estar no futuro.
+- Opcionais: `descricaoCarga` (até 1000), `pesoKg` (maior que zero), `volumeM3`, `precisaAjudante` (padrão `false`), `valorAcordado` (não negativo) e as coordenadas de origem e de destino, sempre latitude e longitude juntas.
+- Resposta 201: o serviço, com status `SOLICITADO`.
+- Erros: 400 (campos inválidos, coordenadas incompletas, carga acima da capacidade do veículo, veículo do próprio demandante), 403 (sem o papel de demandante), 404 (veículo inexistente), 409 (veículo inativo ou motorista indisponível).
+
+### GET /api/servicos
+
+Acesso: qualquer usuário logado. Lista os serviços em que o usuário é demandante ou motorista, do mais novo para o mais antigo. Serve também de histórico.
+
+| Parâmetro | Exemplo | O que faz |
+| --- | --- | --- |
+| `status` | `status=CONCLUIDO` | Só os serviços neste status |
+| `como` | `como=MOTORISTA` | `DEMANDANTE`: os pedidos que fiz. `MOTORISTA`: os serviços dos meus veículos |
+
+Resposta 200: um array de serviços (`[]` quando não há). Erro 400 para `status` ou `como` desconhecidos.
+
+### GET /api/servicos/recebidas
+
+Acesso: papel `MOTORISTA`. Lista **somente as solicitações pendentes** (`SOLICITADO`) dos veículos do motorista logado, da mais antiga para a mais nova. Nunca mostra solicitações de outros motoristas. Ao aceitar, recusar ou cancelar, a solicitação sai desta lista.
+
+Resposta 200: um array de serviços. Não há notificação automática: para a demonstração, a tela do motorista pode consultar esta rota a cada 15 ou 30 segundos.
+
+### GET /api/servicos/{id}
+
+Acesso: o demandante ou o motorista do serviço. Quem não participa recebe 404, como se o serviço não existisse. Resposta 200: o serviço.
+
+### PATCH /api/servicos/{id}/status
+
+Acesso: o demandante ou o motorista do serviço, conforme a tabela de status.
+
+```json
+{ "status": "ACEITO" }
+```
+
+Resposta 200: o serviço com o novo status e as novas `acoesPermitidas`.
+
+| Situação | Resposta |
+| --- | --- |
+| Quem não participa do serviço | 404 |
+| Participante sem permissão para a mudança (por exemplo, o demandante tentando aceitar, ou o motorista cancelando uma solicitação pendente) | 403 |
+| Mudança fora do fluxo, estado final ou o mesmo status de agora (por exemplo, cancelar em andamento) | 409 |
+| Outra pessoa mudou o status antes | 409, com a mensagem "alterado por outra pessoa": recarregue o serviço |
+| `status` ausente ou desconhecido | 400 |
+
+Exemplo com `fetch`:
+
+```js
+const atualizado = await chamarApi('/api/servicos/21/status', {
+  metodo: 'PATCH',
+  corpo: { status: 'ACEITO' },
+});
+// atualizado.status === 'ACEITO'; atualizado.acoesPermitidas tem os próximos botões
+```
+
+### Roteiro de demonstração
+
+1. Cadastrar um motorista (com CNH, cidade, estado e coordenadas) e um demandante.
+2. O motorista cadastra um veículo e uma foto.
+3. O demandante busca veículos por `GET /api/veiculos` (com latitude, longitude e raio) e escolhe um.
+4. O demandante solicita o transporte em `POST /api/servicos`.
+5. O motorista vê a solicitação em `GET /api/servicos/recebidas`.
+6. O motorista muda o status para `ACEITO`, depois `EM_ANDAMENTO` e por fim `CONCLUIDO`, em `PATCH /api/servicos/{id}/status`.
+7. Os dois veem o serviço concluído em `GET /api/servicos?status=CONCLUIDO`.
 
 ## 7. Cuidados nas telas
 

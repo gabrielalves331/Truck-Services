@@ -113,23 +113,21 @@ Ao finalizar cada etapa, atualizar este manual ou o documento de acompanhamento 
 
 ## 9. ESTADO ATUAL DO PROJETO
 
-Data de referência: 11/12/2026.
+Data de referência: 12/12/2026.
 
 Concluído e validado:
 - Etapa 1: models e repositories.
-- Módulo 1: cadastro, login com JWT e perfil (14 testes, BUILD SUCCESS).
+- Módulo 1: cadastro, login com JWT e perfil.
+- Módulo 2, Parte A: veículos, fotos, busca por proximidade e acesso público ao frontend estático (40 testes, BUILD SUCCESS).
 
 Entregue, aguardando validação:
-- Módulo 2, Parte A: veículos, fotos, busca por proximidade e acesso público ao frontend estático.
-
-Próximo:
-- Módulo 2, Parte B: solicitações de transporte e controle de status.
+- Módulo 2, Parte B, etapa B2: mudança de status do serviço (aceitar, recusar, iniciar, concluir e cancelar).
 
 Arquivos de apoio:
 - STATUS.md: acompanhamento detalhado de cada etapa.
 - docs/API.md: contrato da API para quem desenvolve as telas.
 
-Decisões: o frontend fica em src/main/resources/static e é servido pelo Spring Boot. Iniciar e concluir um serviço cabe ao motorista; cancelar cabe aos dois participantes.
+Decisões: o frontend fica em src/main/resources/static e é servido pelo Spring Boot. Iniciar e concluir um serviço cabe ao motorista. O demandante cancela em SOLICITADO ou ACEITO; o motorista cancela somente em ACEITO; não se cancela em EM_ANDAMENTO.
 
 ## 10. INSTRUÇÃO PRINCIPAL
 
