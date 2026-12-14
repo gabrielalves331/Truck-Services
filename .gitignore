@@ -35,3 +35,4 @@ build/
 ### Segredos locais ###
 application-local.properties
 application-local.yml
+src/main/resources/application-local.properties

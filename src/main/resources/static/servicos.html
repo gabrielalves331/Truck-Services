@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Serviços — Truck Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-pagina="servicos">
+  <header>
+    <div class="nav-container">
+      <a href="/index.html" class="brand">Truck Services</a>
+      <nav>
+        <ul id="menu-principal"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="alerta-servicos" class="alerta oculto"></div>
+
+    <div class="card">
+      <h1>Meus Serviços e Histórico</h1>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="filtro-status-servico">Filtrar por Status</label>
+          <select id="filtro-status-servico">
+            <option value="">Todos</option>
+            <option value="SOLICITADO">Solicitado</option>
+            <option value="ACEITO">Aceito</option>
+            <option value="EM_ANDAMENTO">Em Andamento</option>
+            <option value="CONCLUIDO">Concluído</option>
+            <option value="RECUSADO">Recusado</option>
+            <option value="CANCELADO">Cancelado</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-como-servico">Papel no Serviço</label>
+          <select id="filtro-como-servico">
+            <option value="">Todos</option>
+            <option value="DEMANDANTE">Pedidos que eu fiz (Cliente)</option>
+            <option value="MOTORISTA">Serviços dos meus veículos (Motorista)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="lista-servicos"></div>
+  </main>
+
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>

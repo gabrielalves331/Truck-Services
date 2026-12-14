@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitar Transporte — Truck Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-pagina="solicitar">
+  <header>
+    <div class="nav-container">
+      <a href="/index.html" class="brand">Truck Services</a>
+      <nav>
+        <ul id="menu-principal"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 800px;">
+    <div id="alerta-solicitar" class="alerta oculto"></div>
+
+    <div id="resumo-veiculo-escolhido" class="card"></div>
+
+    <div class="card">
+      <h1>Detalhes da Solicitação</h1>
+      <form id="form-solicitar">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tipoCarga">O que será transportado? *</label>
+            <input type="text" id="tipoCarga" maxlength="60" placeholder="Ex: Mudança residencial, móveis" required>
+            <span class="erro-campo" data-erro="tipoCarga"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="dataAgendada">Data e Hora do Serviço *</label>
+            <input type="datetime-local" id="dataAgendada" required>
+            <span class="erro-campo" data-erro="dataAgendada"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="pesoKg">Peso Estimado (kg)</label>
+            <input type="number" id="pesoKg" step="0.01" min="0.1" placeholder="Ex: 500">
+            <span class="erro-campo" data-erro="pesoKg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="volumeM3">Volume Estimado (m³)</label>
+            <input type="number" id="volumeM3" step="0.01" min="0.1" placeholder="Ex: 5">
+            <span class="erro-campo" data-erro="volumeM3"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="valorAcordado">Valor Proposto (R$)</label>
+            <input type="number" id="valorAcordado" step="0.01" min="0" placeholder="Ex: 250.00">
+            <span class="erro-campo" data-erro="valorAcordado"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descricaoCarga">Observações da Carga</label>
+          <textarea id="descricaoCarga" rows="2" maxlength="1000" placeholder="Detalhes de acesso, itens frágeis, etc."></textarea>
+          <span class="erro-campo" data-erro="descricaoCarga"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="precisaAjudante">
+            Preciso de ajudante para carga e descarga
+          </label>
+        </div>
+
+        <h3>Endereço de Coleta (Origem)</h3>
+        <div class="form-group">
+          <label for="origemEndereco">Endereço Completo de Origem *</label>
+          <input type="text" id="origemEndereco" maxlength="255" required>
+          <span class="erro-campo" data-erro="origemEndereco"></span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="origemLatitude">Latitude Origem (opcional)</label>
+            <input type="number" step="any" id="origemLatitude">
+          </div>
+          <div class="form-group">
+            <label for="origemLongitude">Longitude Origem (opcional)</label>
+            <input type="number" step="any" id="origemLongitude">
+          </div>
+        </div>
+        <button type="button" id="btn-gps-origem" class="btn btn-secundario btn-pequeno" style="margin-bottom: 1rem;">
+          Preencher coordenadas de origem com meu GPS
+        </button>
+
+        <h3>Endereço de Entrega (Destino)</h3>
+        <div class="form-group">
+          <label for="destinoEndereco">Endereço Completo de Destino *</label>
+          <input type="text" id="destinoEndereco" maxlength="255" required>
+          <span class="erro-campo" data-erro="destinoEndereco"></span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="destinoLatitude">Latitude Destino (opcional)</label>
+            <input type="number" step="any" id="destinoLatitude">
+          </div>
+          <div class="form-group">
+            <label for="destinoLongitude">Longitude Destino (opcional)</label>
+            <input type="number" step="any" id="destinoLongitude">
+          </div>
+        </div>
+
+        <div class="acoes-linha">
+          <button type="submit" class="btn btn-primario">Enviar Solicitação</button>
+          <a href="/index.html" class="btn btn-secundario">Voltar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil — Truck Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-pagina="perfil">
+  <header>
+    <div class="nav-container">
+      <a href="/index.html" class="brand">Truck Services</a>
+      <nav>
+        <ul id="menu-principal"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 760px;">
+    <div id="alerta-perfil" class="alerta oculto"></div>
+
+    <div class="card">
+      <h1>Dados Pessoais</h1>
+      <form id="form-perfil-pessoal">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="perfil-email">E-mail (não alterável)</label>
+            <input type="email" id="perfil-email" disabled>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-cpf">CPF (não alterável)</label>
+            <input type="text" id="perfil-cpf" disabled>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-nome">Nome Completo *</label>
+            <input type="text" id="perfil-nome" required>
+            <span class="erro-campo" data-erro="nome"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-telefone">Telefone *</label>
+            <input type="text" id="perfil-telefone" required>
+            <span class="erro-campo" data-erro="telefone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-nascimento">Data de Nascimento</label>
+            <input type="date" id="perfil-nascimento">
+            <span class="erro-campo" data-erro="dataNascimento"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="perfil-foto">URL da Foto de Perfil</label>
+            <input type="url" id="perfil-foto" placeholder="https://...">
+            <span class="erro-campo" data-erro="fotoUrl"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primario">Salvar Dados Pessoais</button>
+      </form>
+    </div>
+
+    <div id="secao-perfil-motorista" class="card oculto">
+      <h2>Configurações de Motorista</h2>
+      <form id="form-perfil-motorista">
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="mot-disponivel">
+            Estou disponível para receber novas solicitações de frete
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mot-cnhNumero">Número da CNH *</label>
+            <input type="text" id="mot-cnhNumero" required>
+            <span class="erro-campo" data-erro="cnhNumero"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mot-cnhCategoria">Categoria CNH *</label>
+            <select id="mot-cnhCategoria" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="AB">AB</option>
+              <option value="AC">AC</option>
+              <option value="AD">AD</option>
+              <option value="AE">AE</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mot-cnhValidade">Validade da CNH *</label>
+            <input type="date" id="mot-cnhValidade" required>
+            <span class="erro-campo" data-erro="cnhValidade"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mot-cidade">Cidade Base *</label>
+            <input type="text" id="mot-cidade" required>
+            <span class="erro-campo" data-erro="cidade"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="mot-estado">Estado (UF) *</label>
+            <input type="text" id="mot-estado" maxlength="2" required>
+            <span class="erro-campo" data-erro="estado"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mot-bio">Apresentação / Bio</label>
+          <textarea id="mot-bio" rows="2"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mot-latitude">Latitude Base</label>
+            <input type="number" step="any" id="mot-latitude">
+          </div>
+          <div class="form-group">
+            <label for="mot-longitude">Longitude Base</label>
+            <input type="number" step="any" id="mot-longitude">
+          </div>
+        </div>
+
+        <div class="acoes-linha">
+          <button type="submit" class="btn btn-primario">Salvar Dados de Motorista</button>
+          <button type="button" id="btn-gps-perfil" class="btn btn-secundario">Atualizar Localização via GPS</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>

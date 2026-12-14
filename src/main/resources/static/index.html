@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início — Truck Services</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-pagina="inicio">
+  <header>
+    <div class="nav-container">
+      <a href="/index.html" class="brand">Truck Services</a>
+      <nav>
+        <ul id="menu-principal"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="alerta-inicio" class="alerta oculto"></div>
+
+    <!-- Seção para Motorista: Solicitações Pendentes -->
+    <section id="secao-motorista-inicio" class="oculto">
+      <div class="card">
+        <h2>Solicitações de Transporte Recebidas</h2>
+        <p class="meta-info" style="margin-bottom: 1rem;">
+          Novos pedidos para seus veículos aparecem aqui automaticamente.
+        </p>
+        <div id="lista-recebidas"></div>
+      </div>
+    </section>
+
+    <!-- Seção para Demandante: Busca de Veículos -->
+    <section id="secao-busca-veiculos" class="oculto">
+      <div class="card">
+        <h1>Encontrar Veículo para Transporte</h1>
+        <form id="form-busca">
+          <div class="form-group">
+            <label>Tipo de Veículo</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label"><input type="checkbox" name="filtro-tipo" value="BAU"> Baú</label>
+              <label class="checkbox-label"><input type="checkbox" name="filtro-tipo" value="CARROCERIA"> Carroceria</label>
+              <label class="checkbox-label"><input type="checkbox" name="filtro-tipo" value="CACAMBA"> Caçamba</label>
+              <label class="checkbox-label"><input type="checkbox" name="filtro-tipo" value="PICKUP"> Pickup</label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="filtro-capacidade">Capacidade Mínima (kg)</label>
+              <input type="number" id="filtro-capacidade" min="0" placeholder="Ex: 1000">
+            </div>
+
+            <div class="form-group">
+              <label for="filtro-raio">Raio de Busca (km)</label>
+              <input type="number" id="filtro-raio" min="1" max="200" value="30">
+            </div>
+          </div>
+
+          <p id="status-gps-busca" class="meta-info"></p>
+
+          <div class="acoes-linha">
+            <button type="submit" class="btn btn-primario">Buscar Veículos</button>
+            <button type="button" id="btn-usar-gps" class="btn btn-secundario">Atualizar Minha Localização</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="resultados-veiculos" class="grid-cards"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/script.js"></script>
+</body>
+</html>
